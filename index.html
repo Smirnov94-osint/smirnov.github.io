@@ -15,7 +15,6 @@
     overflow-x: hidden;
   }
 
-  /* ЗВЕЗДНОЕ НЕБО */
   body::before {
     content: '';
     position: fixed;
@@ -101,11 +100,12 @@
 
   .disclaimer-box {
     max-width: 800px;
+    width: 100%;
     background: rgba(0, 0, 0, 0.7);
     border: 2px solid #ff0000;
     border-radius: 12px;
     padding: 25px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     box-shadow: 0 0 15px rgba(255, 0, 0, 0.6), inset 0 0 15px rgba(255, 0, 0, 0.2);
     position: relative;
     backdrop-filter: blur(5px);
@@ -122,6 +122,65 @@
 
   .disclaimer-text p { margin-bottom: 15px; }
   .disclaimer-text p:last-child { margin-bottom: 0; }
+
+  /* === МИГАЛКИ === */
+  .flashers {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 800px;
+    height: 5px;
+    margin: 0 auto 25px;
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .flashers .half {
+    flex: 1;
+    height: 100%;
+  }
+
+  .flashers .half.left {
+    background: #4a0a0a;
+    border-radius: 5px 0 0 5px;
+    animation: blinkRed 1s steps(1) infinite;
+  }
+
+  .flashers .half.right {
+    background: #0a1a4a;
+    border-radius: 0 5px 5px 0;
+    animation: blinkBlue 1s steps(1) infinite;
+  }
+
+  .flashers .divider {
+    flex: 0 0 70px;
+    height: 100%;
+    background: linear-gradient(90deg, #333, #777, #333);
+    z-index: 2;
+  }
+
+  @keyframes blinkRed {
+    0%, 49% {
+      background: #ff0000;
+      box-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
+    }
+    50%, 100% {
+      background: #4a0a0a;
+      box-shadow: none;
+    }
+  }
+
+  @keyframes blinkBlue {
+    0%, 49% {
+      background: #0a1a4a;
+      box-shadow: none;
+    }
+    50%, 100% {
+      background: #0044ff;
+      box-shadow: 0 0 10px #0044ff, 0 0 25px #0044ff;
+    }
+  }
 
   .info-section {
     max-width: 600px;
@@ -200,34 +259,56 @@
     line-height: 1.5;
   }
 
-  .tg-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 42px;
-    font-family: inherit;
-    font-size: clamp(14px, 2.2vw, 18px);
+  /* === НОВОГОДНЯЯ НАДПИСЬ === */
+  .newyear {
+    margin-top: 40px;
+    font-size: clamp(16px, 3vw, 26px);
     letter-spacing: 4px;
     text-transform: uppercase;
-    text-decoration: none;
     color: #ff3333;
+    text-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
+    font-weight: bold;
+    text-align: center;
+    animation: newyearPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes newyearPulse {
+    0%, 100% {
+      text-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
+      opacity: 1;
+    }
+    50% {
+      text-shadow: 0 0 20px #ff0000, 0 0 50px #ff0000;
+      opacity: 0.85;
+    }
+  }
+
+  /* === КНОПКА МУЗЫКИ === */
+  .music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     background: rgba(0, 0, 0, 0.8);
     border: 2px solid #ff0000;
-    border-radius: 4px;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
-    transition: 0.3s;
+    color: #ff3333;
+    font-size: 22px;
     cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+    transition: 0.3s;
+    user-select: none;
   }
 
-  .tg-btn:active, .tg-btn:hover {
-    color: #fff;
+  .music-btn:hover, .music-btn:active {
     background: rgba(255, 0, 0, 0.3);
-    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
-    transform: scale(0.98);
-  }
-
-  .tg-btn svg {
-    width: 24px; height: 24px; fill: currentColor;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+    transform: scale(1.05);
   }
 
   footer {
@@ -265,6 +346,13 @@
     <div class="name-top">СМИРНОВ</div>
     <div class="welcome">Добро пожаловать</div>
     <div class="clarify-text">Хочу уточнить!</div>
+
+    <!-- МИГАЛКИ -->
+    <div class="flashers">
+      <div class="half left"></div>
+      <div class="divider"></div>
+      <div class="half right"></div>
+    </div>
     
     <div class="disclaimer-box">
       <div class="disclaimer-text">
@@ -308,6 +396,7 @@
         <span>@DURMAN_ARCH</span>
         <span>@prosto_loki</span>
         <span>@forkbroy</span>
+        <span>@ChaV_ok</span>
       </div>
 
       <div class="neon-divider"></div>
@@ -320,25 +409,26 @@
       
     </div>
 
-    <a href="https://t.me/ВАШ_НИК" target="_blank" rel="noopener" class="tg-btn">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-      </svg>
-      Telegram
-    </a>
+    <!-- НОВОГОДНЯЯ НАДПИСЬ -->
+    <div class="newyear">С наступающим новым годом!</div>
+
   </div>
 
   <footer>
     © Смирнов — 2026
   </footer>
 
+  <!-- КНОПКА МУЗЫКИ -->
+  <button class="music-btn" id="musicBtn" title="Музыка">🔊</button>
+
   <script>
-    // Указываем точное имя файла, которое видно на скриншоте
     const music = new Audio('Кино - Спокойная ночь минус.mp3');
     music.loop = true;
     
-    const START_TIME = 301; // 5 минут 01 секунда
+    const START_TIME = 301;
     let musicStarted = false;
+
+    const musicBtn = document.getElementById('musicBtn');
 
     music.addEventListener('loadedmetadata', () => {
       music.currentTime = START_TIME;
@@ -348,6 +438,11 @@
       if (music.currentTime < START_TIME) {
         music.currentTime = START_TIME;
       }
+      musicBtn.textContent = '🔊';
+    });
+
+    music.addEventListener('pause', () => {
+      musicBtn.textContent = '🔇';
     });
 
     function startMusic() {
@@ -366,6 +461,15 @@
     document.addEventListener('click', startMusic);
     document.addEventListener('touchstart', startMusic);
     document.addEventListener('scroll', startMusic);
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    });
   </script>
 
 </body>
