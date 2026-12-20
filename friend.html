@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カップサイズ — Night Signal</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; min-height: 100%;
+    color: #f3c7e6;
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+
+    background-color: #07060d;
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* затемнение поверх фона, чтобы текст читался */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 6, 13, 0.65);
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+    padding-bottom: 80px;
+  }
+
+  .name-top {
+    position: relative;
+    font-size: clamp(28px, 8vw, 72px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 10px #ff4fa3, 0 0 25px #ff4fa3, 0 0 45px #6a5cff;
+    margin-bottom: 15px;
+    animation: flicker 4s infinite;
+  }
+
+  .name-top::before,
+  .name-top::after {
+    content: 'カップサイズ';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .name-top::before {
+    color: #ff4fa3;
+    transform: translate(-2px, 0);
+    animation: glitch1 2.5s infinite;
+  }
+
+  .name-top::after {
+    color: #6a5cff;
+    transform: translate(2px, 0);
+    animation: glitch2 3s infinite;
+  }
+
+  .welcome {
+    font-size: clamp(13px, 2.6vw, 18px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #d98bd1;
+    margin-bottom: 30px;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  .card {
+    max-width: 720px;
+    width: 100%;
+    background: rgba(10, 8, 20, 0.65);
+    border: 1px solid rgba(255, 79, 163, 0.6);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255, 79, 163, 0.25), inset 0 0 18px rgba(106, 92, 255, 0.12);
+    backdrop-filter: blur(6px);
+  }
+
+  .card p {
+    font-size: clamp(12px, 1.8vw, 15px);
+    line-height: 1.7;
+    color: #f3c7e6;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card-title {
+    color: #ff4fa3;
+    text-shadow: 0 0 8px #ff4fa3;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    font-size: clamp(13px, 2vw, 16px);
+  }
+
+  .info-item {
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: clamp(13px, 2vw, 16px);
+    color: #f3c7e6;
+  }
+  .info-item span {
+    color: #ff4fa3;
+    text-shadow: 0 0 6px rgba(255, 79, 163, 0.7);
+    font-weight: bold;
+  }
+
+  .rules {
+    color: #f3c7e6;
+    line-height: 1.8;
+    font-size: clamp(13px, 2vw, 16px);
+    text-align: center;
+  }
+
+  /* === МОИ БРО === */
+  .bro-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .bro-list span {
+    color: #ff4fa3;
+    text-shadow: 0 0 8px rgba(255, 79, 163, 0.8);
+    font-weight: bold;
+    font-size: clamp(13px, 2vw, 16px);
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 79, 163, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 79, 163, 0.08);
+  }
+
+  .quote {
+    margin-top: 35px;
+    font-size: clamp(12px, 2vw, 16px);
+    color: #ff4fa3;
+    text-shadow: 0 0 10px #ff4fa3;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 1px;
+    width: 100%;
+    max-width: 320px;
+    margin: 22px auto;
+    background: linear-gradient(90deg, transparent, #ff4fa3, #6a5cff, #ff4fa3, transparent);
+    box-shadow: 0 0 10px #ff4fa3;
+  }
+
+  .warn {
+    max-width: 720px;
+    width: 100%;
+    margin: 10px auto 20px;
+    padding: 14px 18px;
+    border: 1px dashed #ff4fa3;
+    border-radius: 10px;
+    color: #ff8fc4;
+    font-size: clamp(11px, 1.6vw, 14px);
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(255, 79, 163, 0.6);
+    background: rgba(255, 79, 163, 0.06);
+  }
+
+  footer {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b07ac4;
+    text-transform: uppercase;
+    z-index: 1;
+    margin-top: auto;
+  }
+
+  @keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.7; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glitch1 {
+    0%, 90%, 100% { clip-path: inset(0 0 0 0); }
+    92% { clip-path: inset(10% 0 60% 0); }
+    94% { clip-path: inset(60% 0 10% 0); }
+  }
+
+  @keyframes glitch2 {
+    0%, 88%, 100% { clip-path: inset(0 0 0 0); }
+    90% { clip-path: inset(40% 0 30% 0); }
+    93% { clip-path: inset(10% 0 70% 0); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="name-top">カップサイズ</div>
+    <div class="welcome">night signal</div>
+
+    <div class="card">
+      <div class="card-title">[ who am i / кто я ]</div>
+      <p>Я обычная девушка, но со своими тараканами. Люблю ночь, тишину и музыку — в это время мне реально хорошо. Днём могу быть сонной и молчаливой, ночью оживаю.</p>
+      <p>По характеру спокойная, но если меня вывести — мало не покажется. Не люблю, когда лезут в личное, задают тупые вопросы и пишут всякую фигню. Ценю людей, которые говорят по делу и умеют слышать.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">[ about / обо мне ]</div>
+      <div class="info-item">➤ bio (о себе): <span>night owl. signal hunter. not yours.</span></div>
+      <div class="info-item">➤ interests (интересы): <span>anime, towers, glitch, silence.</span></div>
+      <div class="info-item">➤ location (локация): <span>between the antennas</span></div>
+      <div class="info-item">➤ goal (цель): <span>catch the last signal</span></div>
+      <div class="info-item">➤ status (статус): <span>не твоя. не для всех.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">[ rules / правила ]</div>
+      <div class="rules">
+        Не пишите по пустякам и не засыпайте бессмысленными сообщениями.<br>
+        Если вопрос серьёзный — я отвечу.<br>
+        Если просто скучно — не стоит.<br>
+        Уважайте моё время и личное пространство.<br>
+        Отвечаю с 10:00 до 02:00.<br>
+        В остальное время я сплю или исчезаю.
+      </div>
+    </div>
+
+    <div class="warn">
+      ⚠ Всё сказанное — сатира и художественный вымысел. Не воспринимать всерьёз.
+    </div>
+
+    <div class="card">
+      <div class="card-title">[ my bro / мои бро ]</div>
+      <div class="bro-list">
+        <span>@durka_core</span>
+        <span>@owagm</span>
+        <span>@arle_qwz</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote">"You died!"</div>
+    <div class="quote">"Even if you are alone against everyone, it doesn't mean you are not right."</div>
+    <div class="quote">"Тишина — тоже ответ."</div>
+  </div>
+
+  <footer>
+    © カップサイズ — 2026
+  </footer>
+
+</body>
+</html>
