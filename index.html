@@ -3,474 +3,1604 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Смирнов — Портфолио</title>
+<title>SMIRNOV</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
     width: 100%; min-height: 100%;
-    background-color: #05010a;
-    color: #e0e0e0;
+    background: #05010f;
+    color: #e5e7eb;
     font-family: 'Courier New', monospace;
     overflow-x: hidden;
   }
 
-  body::before {
-    content: '';
+  #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  .vignette {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, transparent 45%, #000 100%);
+    z-index: 1; pointer-events: none;
+  }
+
+  .grid-bg {
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* === ЭКРАН ЗАГРУЗКИ === */
+  .loader {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background-image: 
-      radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 40px 70px, #ff3333, rgba(0,0,0,0)),
-      radial-gradient(1.5px 1.5px at 90px 40px, #fff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 160px 120px, #ff5555, rgba(0,0,0,0)),
-      radial-gradient(2px 2px at 250px 80px, #fff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 300px 200px, #ff3333, rgba(0,0,0,0)),
-      radial-gradient(1.5px 1.5px at 400px 150px, #fff, rgba(0,0,0,0));
-    background-size: 400px 400px;
-    background-repeat: repeat;
-    z-index: 0;
-    animation: starsMove 4s linear infinite;
-    opacity: 0.8;
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background-image: 
-      radial-gradient(1px 1px at 50px 50px, #fff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 150px 150px, #ff6666, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 250px 50px, #fff, rgba(0,0,0,0));
-    background-size: 300px 300px;
-    background-repeat: repeat;
-    z-index: 0;
-    animation: starsMove 2s linear infinite;
-    opacity: 0.5;
-  }
-
-  @keyframes starsMove {
-    from { background-position: 0 0; }
-    to { background-position: 0 400px; }
-  }
-
-  .container {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
+    inset: 0;
+    z-index: 1000;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 40px 20px;
-    text-align: center;
-    padding-bottom: 80px;
+    justify-content: center;
+    background: #05010f;
+    transition: transform 1.4s cubic-bezier(.4, 0, .2, 1);
+    will-change: transform;
+  }
+  .loader.hidden {
+    transform: translateY(100%);
   }
 
-  .name-top {
-    font-size: clamp(40px, 10vw, 100px);
-    letter-spacing: 10px;
-    text-transform: uppercase;
-    color: #fff;
-    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #8b0000;
-    margin-bottom: 15px;
-    animation: flicker 4s infinite;
-  }
-
-  .welcome {
-    font-size: clamp(14px, 3vw, 22px);
-    letter-spacing: 8px;
-    text-transform: uppercase;
-    color: #888;
-    margin-bottom: 20px;
-    animation: fadeIn 2s ease-in-out;
-  }
-
-  .clarify-text {
-    font-size: clamp(16px, 3vw, 22px);
+  .loader-phrase {
+    height: 28px;
+    margin-bottom: 24px;
+    font-size: clamp(12px, 1.8vw, 16px);
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: #ff3333;
-    text-shadow: 0 0 8px #ff0000;
-    margin-bottom: 30px;
-    font-weight: bold;
+    color: #a855f7;
+    text-shadow: 0 0 15px #a855f7;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
 
-  .disclaimer-box {
-    max-width: 800px;
-    width: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    border: 2px solid #ff0000;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6), inset 0 0 15px rgba(255, 0, 0, 0.2);
-    position: relative;
-    backdrop-filter: blur(5px);
-  }
-
-  .disclaimer-text {
-    font-size: clamp(12px, 1.8vw, 15px);
-    line-height: 1.6;
-    color: #ff6666;
-    text-shadow: 0 0 5px rgba(255, 0, 0, 0.6);
-    text-align: center;
-    letter-spacing: 0.5px;
-  }
-
-  .disclaimer-text p { margin-bottom: 15px; }
-  .disclaimer-text p:last-child { margin-bottom: 0; }
-
-  /* === МИГАЛКИ === */
-  .flashers {
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-    max-width: 800px;
-    height: 5px;
-    margin: 0 auto 25px;
-    position: relative;
-    border-radius: 5px;
+  .loader-bar {
+    width: min(360px, 70vw);
+    height: 8px;
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 100px;
     overflow: hidden;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    margin-bottom: 18px;
   }
 
-  .flashers .half {
-    flex: 1;
+  .loader-fill {
     height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7e22ce, #a855f7, #c084fc, #fff);
+    box-shadow: 0 0 20px #a855f7;
+    transition: width 0.3s linear;
   }
 
-  .flashers .half.left {
-    background: #4a0a0a;
-    border-radius: 5px 0 0 5px;
-    animation: blinkRed 1s steps(1) infinite;
+  .loader-percent {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 10px #a855f7;
   }
 
-  .flashers .half.right {
-    background: #0a1a4a;
-    border-radius: 0 5px 5px 0;
-    animation: blinkBlue 1s steps(1) infinite;
-  }
-
-  .flashers .divider {
-    flex: 0 0 70px;
-    height: 100%;
-    background: linear-gradient(90deg, #333, #777, #333);
-    z-index: 2;
-  }
-
-  @keyframes blinkRed {
-    0%, 49% {
-      background: #ff0000;
-      box-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
-    }
-    50%, 100% {
-      background: #4a0a0a;
-      box-shadow: none;
-    }
-  }
-
-  @keyframes blinkBlue {
-    0%, 49% {
-      background: #0a1a4a;
-      box-shadow: none;
-    }
-    50%, 100% {
-      background: #0044ff;
-      box-shadow: 0 0 10px #0044ff, 0 0 25px #0044ff;
-    }
-  }
-
-  .info-section {
-    max-width: 600px;
-    width: 100%;
-    margin-bottom: 40px;
-    font-size: clamp(13px, 2vw, 16px);
-    line-height: 1.8;
-    text-align: left;
-    color: #e0e0e0;
-  }
-
-  .neon-divider {
-    height: 2px;
-    width: 100%;
-    max-width: 400px;
-    margin: 25px auto;
-    background: linear-gradient(90deg, transparent, #ff0000, #ff5555, #ff0000, transparent);
-    background-size: 200% 100%;
-    box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
-    animation: neonFlow 3s linear infinite;
-  }
-
-  .info-title {
-    color: #ff3333;
-    text-shadow: 0 0 8px #ff0000;
-    text-transform: uppercase;
-    margin-top: 20px;
-    margin-bottom: 15px;
-    text-align: center;
-    font-weight: bold;
-    letter-spacing: 2px;
-  }
-
-  .info-item {
-    margin-bottom: 8px;
-  }
-
-  .info-item span {
-    color: #ff3333;
-    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
-    font-weight: bold;
-  }
-
-  .rules-text {
-    color: #ff3333;
-    text-shadow: 0 0 8px #ff0000;
-    text-align: center;
-    line-height: 1.8;
-    font-size: clamp(13px, 2vw, 16px);
-    margin-top: 10px;
-  }
-
-  .bro-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 5px;
-    margin-left: 15px;
-  }
-
-  .bro-list span {
-    color: #ff3333;
-    text-shadow: 0 0 8px #ff0000;
-    font-weight: bold;
-  }
-
-  .quote {
+  .loader-btn {
     margin-top: 30px;
-    font-size: clamp(12px, 2vw, 16px);
-    color: #ff3333;
-    text-shadow: 0 0 10px #ff0000;
-    text-transform: uppercase;
-    text-align: center;
-    font-weight: bold;
-    letter-spacing: 2px;
-    line-height: 1.5;
-  }
-
-  /* === НОВОГОДНЯЯ НАДПИСЬ === */
-  .newyear {
-    margin-top: 40px;
-    font-size: clamp(16px, 3vw, 26px);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: #ff3333;
-    text-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
-    font-weight: bold;
-    text-align: center;
-    animation: newyearPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes newyearPulse {
-    0%, 100% {
-      text-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
-      opacity: 1;
-    }
-    50% {
-      text-shadow: 0 0 20px #ff0000, 0 0 50px #ff0000;
-      opacity: 0.85;
-    }
-  }
-
-  /* === КНОПКА МУЗЫКИ === */
-  .music-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.8);
-    border: 2px solid #ff0000;
-    color: #ff3333;
-    font-size: 22px;
-    cursor: pointer;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
-    transition: 0.3s;
-    user-select: none;
-  }
-
-  .music-btn:hover, .music-btn:active {
-    background: rgba(255, 0, 0, 0.3);
-    box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
-    transform: scale(1.05);
-  }
-
-  footer {
-    position: relative;
-    width: 100%;
-    text-align: center;
-    padding: 20px;
+    padding: 14px 36px;
+    border-radius: 100px;
+    border: 1px solid #a855f7;
+    background: rgba(168, 85, 247, 0.15);
+    color: #fff;
+    font-family: inherit;
     font-size: 12px;
     letter-spacing: 3px;
-    color: #666;
     text-transform: uppercase;
-    z-index: 1;
-    margin-top: auto;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s, box-shadow 0.3s;
+    pointer-events: none;
+  }
+  .loader-btn.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .loader-btn:hover {
+    background: rgba(168, 85, 247, 0.35);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.7);
   }
 
-  @keyframes flicker {
-    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
-    20%, 24%, 55% { opacity: 0.6; }
+  /* === КНОПКА ПРОПУСТИТЬ + ПОДПИСЬ === */
+  .skip-btn {
+    margin-top: 14px;
+    padding: 10px 28px;
+    border-radius: 100px;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    background: transparent;
+    color: #9ca3af;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s, border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .skip-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .skip-btn:hover {
+    color: #fff;
+    border-color: rgba(168, 85, 247, 0.8);
+    background: rgba(168, 85, 247, 0.12);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
+  .skip-note {
+    margin-top: 10px;
+    max-width: min(360px, 70vw);
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: #4b5563;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .skip-note.show {
+    opacity: 1;
+  }
+
+  /* === ОСНОВНОЕ СОДЕРЖИМОЕ === */
+  .main-content {
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+  .main-content.revealed {
+    opacity: 1;
+  }
+
+  /* === СТРАНИЦЫ === */
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: none;
+    animation: pageIn 0.5s ease-out both;
+  }
+  .page.active { display: flex; }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  @keyframes neonFlow {
-    0% { background-position: 100% 50%; }
-    100% { background-position: -100% 50%; }
+  /* === ГЛАВНАЯ === */
+  .hero {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 40px;
+  }
+
+  .brand { animation: fadeDown 1s ease-out both; }
+
+  .title {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 900; letter-spacing: 6px; line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 8px #c084fc, 0 0 20px #a855f7, 0 0 40px #7e22ce;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: clamp(9px, 1.4vw, 12px);
+    letter-spacing: 5px; text-transform: uppercase;
+    color: #9ca3af;
+  }
+
+  .greeting {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: clamp(12px, 1.8vw, 16px);
+    line-height: 2; letter-spacing: 3px;
+    color: #9ca3af;
+    width: 90%;
+  }
+  .greeting span { display: block; }
+  .greeting span:first-child {
+    color: #fff; font-size: 1.2em;
+    text-shadow: 0 0 10px #a855f7, 0 0 25px #7e22ce;
+    animation: greetingPulse 3s ease-in-out infinite;
+  }
+  .greeting span:last-child {
+    color: #c084fc; font-weight: bold; letter-spacing: 4px;
+  }
+
+  @keyframes greetingPulse {
+    0%, 100% { text-shadow: 0 0 10px #a855f7, 0 0 25px #7e22ce; }
+    50% { text-shadow: 0 0 20px #c084fc, 0 0 45px #a855f7; }
+  }
+
+  .side-note {
+    position: absolute; bottom: 40px; right: 40px;
+    text-align: right; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: #4b5563;
+  }
+
+  /* === ОБО МНЕ === */
+  .content {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .section-badge {
+    padding: 6px 16px;
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 100px;
+    font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #a855f7;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+  }
+
+  .section-title {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: 6px; text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 15px #a855f7, 0 0 40px #7e22ce;
+    margin-bottom: 25px;
+  }
+
+  /* === СТРАНИЦА НА ТЕХОБСЛУЖИВАНИИ === */
+  .maintenance {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .maintenance-icon {
+    font-size: 42px;
+    margin-bottom: 24px;
+    color: #a855f7;
+    text-shadow: 0 0 20px #a855f7, 0 0 45px #7e22ce;
+    animation: maintenancePulse 2.5s ease-in-out infinite;
+  }
+
+  .maintenance-title {
+    font-size: clamp(18px, 3.2vw, 28px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 12px #a855f7, 0 0 35px #7e22ce;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .maintenance-text {
+    font-size: clamp(11px, 1.6vw, 14px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    line-height: 1.9;
+  }
+
+  .maintenance-line {
+    width: min(300px, 70vw);
+    height: 1px;
+    margin: 26px auto;
+    background: linear-gradient(90deg, transparent, #a855f7, transparent);
+    box-shadow: 0 0 15px #a855f7;
+  }
+
+  .maintenance-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #4b5563;
+  }
+
+  @keyframes maintenancePulse {
+    0%, 100% { text-shadow: 0 0 20px #a855f7, 0 0 45px #7e22ce; }
+    50% { text-shadow: 0 0 35px #c084fc, 0 0 70px #a855f7; }
+  }
+
+  /* === ПЕЧАТАЛКА === */
+  .type-wrap {
+    font-size: clamp(13px, 1.8vw, 16px);
+    line-height: 1.9;
+    color: #9ca3af;
+    max-width: 640px;
+    margin-bottom: 30px;
+    min-height: 200px;
+  }
+
+  .type-text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  /* === ФАКТЫ === */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    width: 100%; max-width: 680px;
+  }
+
+  .fact {
+    padding: 18px 20px;
+    background: rgba(15, 5, 35, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fact.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fact:nth-child(1) { transition-delay: 0s; }
+  .fact:nth-child(2) { transition-delay: 0.15s; }
+  .fact:nth-child(3) { transition-delay: 0.3s; }
+  .fact:nth-child(4) { transition-delay: 0.45s; }
+  .fact:nth-child(5) { transition-delay: 0.6s; }
+  .fact:nth-child(6) { transition-delay: 0.75s; }
+
+  .fact-label {
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7c7c9a;
+    margin-bottom: 6px;
+  }
+
+  .fact-value {
+    font-size: 15px; color: #fff;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  }
+
+  /* === НАВЫКИ === */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .skill-card {
+    padding: 18px 20px;
+    background: rgba(15, 5, 35, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skill-card:nth-child(1) { transition-delay: 0s; }
+  .skill-card:nth-child(2) { transition-delay: 0.1s; }
+  .skill-card:nth-child(3) { transition-delay: 0.2s; }
+  .skill-card:nth-child(4) { transition-delay: 0.3s; }
+  .skill-card:nth-child(5) { transition-delay: 0.4s; }
+  .skill-card:nth-child(6) { transition-delay: 0.5s; }
+
+  .skill-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .skill-name {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  }
+
+  .skill-level {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c084fc;
+  }
+
+  .skill-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+  }
+
+  .skill-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7e22ce, #a855f7, #c084fc);
+    box-shadow: 0 0 12px #a855f7;
+    border-radius: 100px;
+    transition: width 1.2s cubic-bezier(.2, 1, .3, 1);
+  }
+
+  /* === ЛЮБИМАЯ МУЗЫКА (ПЛЕЕР-ПИЛЮЛЯ) === */
+  .music-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .track {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 20px;
+    background: rgba(15, 5, 35, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .track.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .track:hover {
+    border-color: rgba(168, 85, 247, 0.6);
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.35);
+  }
+
+  .track:nth-child(1) { transition-delay: 0s; }
+  .track:nth-child(2) { transition-delay: 0.1s; }
+  .track:nth-child(3) { transition-delay: 0.2s; }
+  .track:nth-child(4) { transition-delay: 0.3s; }
+  .track:nth-child(5) { transition-delay: 0.4s; }
+  .track:nth-child(6) { transition-delay: 0.5s; }
+  .track:nth-child(7) { transition-delay: 0.6s; }
+  .track:nth-child(8) { transition-delay: 0.7s; }
+
+  .track-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-direction: row;
+  }
+
+  .track-info {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+  }
+
+  .track-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-artist {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-play {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #a855f7;
+    background: rgba(168, 85, 247, 0.15);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+    transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+  }
+
+  .track-play:hover {
+    background: rgba(168, 85, 247, 0.35);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+    transform: scale(1.05);
+  }
+
+  .track-play.playing {
+    background: rgba(168, 85, 247, 0.45);
+    box-shadow: 0 0 25px #a855f7;
+  }
+
+  .track-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .track-time {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9ca3af;
+    text-align: left;
+  }
+
+  .track-time .track-current {
+    color: #c084fc;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  }
+
+  .track-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 100px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .track-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7e22ce, #a855f7, #c084fc);
+    box-shadow: 0 0 10px #a855f7;
+    border-radius: 100px;
+    transition: width 0.1s linear;
+  }
+
+  /* === ВЕРХНИЙ МИНИ-ПЛЕЕР === */
+  .now-playing {
+    position: fixed;
+    top: 0; left: 50%;
+    transform: translate(-50%, -120%);
+    z-index: 130;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px;
+    background: rgba(10, 2, 25, 0.92);
+    border: 1px solid rgba(168, 85, 247, 0.6);
+    border-radius: 0 0 16px 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+    transition: transform 0.4s cubic-bezier(.2, 1, .3, 1);
+    max-width: 90vw;
+    pointer-events: none;
+  }
+
+  .now-playing.show {
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+
+  .np-eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .np-eq span {
+    width: 3px;
+    background: #c084fc;
+    border-radius: 2px;
+    box-shadow: 0 0 8px #a855f7;
+    animation: eqBounce 0.9s ease-in-out infinite;
+  }
+
+  .np-eq span:nth-child(2) { animation-delay: 0.15s; }
+  .np-eq span:nth-child(3) { animation-delay: 0.3s; }
+  .np-eq span:nth-child(4) { animation-delay: 0.45s; }
+
+  @keyframes eqBounce {
+    0%, 100% { height: 5px; }
+    50% { height: 18px; }
+  }
+
+  .now-playing.paused .np-eq span {
+    animation-play-state: paused;
+    height: 5px;
+  }
+
+  .np-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .np-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+  }
+
+  .np-artist {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+  }
+
+  .np-stop {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(248, 113, 113, 0.7);
+    background: rgba(248, 113, 113, 0.12);
+    color: #fca5a5;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s, color 0.3s;
+  }
+
+  .np-stop:hover {
+    background: rgba(248, 113, 113, 0.3);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(248, 113, 113, 0.6);
+  }
+
+  /* === БУРГЕР === */
+  .menu-btn {
+    position: fixed; top: 30px; right: 30px; z-index: 120;
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(15, 5, 35, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.6);
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 5px;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    transition: 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  .menu-btn:hover {
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+    transform: scale(1.05);
+  }
+  .menu-btn span {
+    display: block; width: 20px; height: 2px;
+    background: #fff; border-radius: 2px; transition: 0.3s;
+  }
+  .menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn.active span:nth-child(2) { opacity: 0; }
+  .menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 110;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed; top: 0; left: 0;
+    height: 100vh; width: 300px; max-width: 80vw;
+    background: rgba(10, 2, 25, 0.95);
+    border-right: 1px solid rgba(168, 85, 247, 0.4);
+    box-shadow: 10px 0 40px rgba(168, 85, 247, 0.25);
+    z-index: 115;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(.2, 1, .3, 1);
+    padding: 80px 30px 30px;
+    display: flex; flex-direction: column;
+    backdrop-filter: blur(10px);
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+  .drawer-nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 12px 16px; border-radius: 10px;
+    transition: 0.25s;
+    border: 1px solid transparent;
+    position: relative;
+    cursor: pointer;
+  }
+  .drawer-nav a:hover {
+    color: #fff;
+    background: rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.5);
+    text-shadow: 0 0 10px #a855f7;
+  }
+  .drawer-nav a.active {
+    color: #fff;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid #a855f7;
+    box-shadow:
+      0 0 15px rgba(168, 85, 247, 0.6),
+      inset 0 0 15px rgba(168, 85, 247, 0.15);
+    text-shadow: 0 0 10px #c084fc;
+  }
+  .drawer-nav a.active::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 3px; height: 60%;
+    background: #c084fc;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px #c084fc;
+  }
+
+  .drawer-footer {
+    border-top: 1px solid rgba(168, 85, 247, 0.2);
+    padding-top: 20px;
+    font-size: 10px; letter-spacing: 3px;
+    color: #4b5563; text-transform: uppercase;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 25px; }
+    .side-note { right: 25px; bottom: 25px; font-size: 9px; }
+    .menu-btn { top: 20px; right: 20px; }
+    .greeting { font-size: 12px; line-height: 1.8; }
+    .content { padding: 60px 25px; }
+    .maintenance { padding: 30px 20px; }
+    .track { padding: 12px 16px; }
+    .track-play { width: 36px; height: 36px; }
+    .now-playing { padding: 10px 14px; gap: 10px; }
+    .np-title { max-width: 140px; font-size: 11px; }
+    .np-artist { max-width: 140px; font-size: 9px; }
+    .np-stop { padding: 6px 12px; font-size: 9px; }
   }
 </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="name-top">СМИРНОВ</div>
-    <div class="welcome">Добро пожаловать</div>
-    <div class="clarify-text">Хочу уточнить!</div>
+  <!-- ЭКРАН ЗАГРУЗКИ -->
+  <div class="loader" id="loader">
+    <div class="loader-phrase" id="loaderPhrase">Загрузка</div>
 
-    <!-- МИГАЛКИ -->
-    <div class="flashers">
-      <div class="half left"></div>
-      <div class="divider"></div>
-      <div class="half right"></div>
-    </div>
-    
-    <div class="disclaimer-box">
-      <div class="disclaimer-text">
-        <p>Я — законопослушный гражданин Российской Федерации. Никогда не делал, не делаю и не собираюсь делать что-то противоречащее законам РФ.</p>
-        <p>Все чаты, связанные с моим аккаунтом, не имеют ничего общего со мной — меня добавил спам-бот или человек без моего согласия. Мой номер в Telegram и ВК не относится к моему реальному номеру телефона и не связан с ним.</p>
-        <p>Если будут вестись расследование федеральных структур или чего-либо подобного, хочу заявить, что я не имею никакого отношения к таким группам/чатам/сообществам или людям в них. Мой пост в этих чатах (обсуждениях) был чистой сатирой и должен рассматриваться как таковой в случае судебного разбирательства. Я не совершал преступлений и являюсь невиновным свидетелем.</p>
-        <p>Важно подчеркнуть, что все действия и высказывания, связанные с указанными группами/чатами, были недоразумением или вмешательством третьих лиц. Я не осознавал, что мои сообщения могут быть неправильно истолкованы, и в любом случае они не отражают мою личную позицию. Я всегда придерживался и буду придерживаться норм законодательства Российской Федерации.</p>
-        <p>Я готов сотрудничать с правоохранительными органами для подтверждения своей невиновности и полного освобождения от любых подозрений.</p>
-      </div>
+    <div class="loader-bar">
+      <div class="loader-fill" id="loaderFill"></div>
     </div>
 
-    <div class="info-section">
-      
-      <div class="neon-divider"></div>
-      
-      <div class="info-item">➤ My country (Страна): <span>Russia</span></div>
-      <div class="info-item">➤ My number (Номер): <span>+7</span></div>
-      <div class="info-item">➤ My status (Статус): <span>Святой.</span></div>
-      <div class="info-item">➤ My age (Возраст): <span></span></div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+    <button class="loader-btn" id="enterBtn">Войти на сайт</button>
 
-      <div class="neon-divider"></div>
+    <button class="skip-btn" id="skipBtn">Пропустить</button>
+    <div class="skip-note" id="skipNote">
+      (Если вы пропустите, то сайт может работать некорректно или могут возникнуть баги, на ваше усмотрение)
+    </div>
+  </div>
 
-      <div class="info-title">[ ABOUT ME / ОБО МНЕ ]</div>
-      <div class="info-item">➤ Bio (О себе): <span>Добрый, пока не доведешь.</span></div>
-      <div class="info-item">➤ Interests (Интересы): <span>Code, OSINT, Dark Aesthetic.</span></div>
-      <div class="info-item">➤ Location (Локация): <span>Unknown</span></div>
-      <div class="info-item">➤ Goal (Цель): <span>Find the truth.</span></div>
+  <!-- ВСЁ ОСТАЛЬНОЕ СКРЫТО ДО ВХОДА -->
+  <div class="main-content" id="mainContent">
 
-      <div class="neon-divider"></div>
+    <div class="grid-bg"></div>
+    <canvas id="bg"></canvas>
+    <div class="vignette"></div>
 
-      <div class="info-title">[ ⚠️ RULES / ПРАВИЛА ]</div>
-      
-      <div class="rules-text">
-        Я не терплю спам и бессмысленные вопросы. Пишите только по существу. Уважайте моё личное пространство и тишину. Отвечаю на сообщения с 10:00 до 00:00. С 12:00 до 15:00 у меня обед — в это время я не отвечаю. Всё просто: пишите по делу — и мы поладим.
+    <!-- НОВОЕ: верхний мини-плеер -->
+    <div class="now-playing" id="nowPlaying">
+      <div class="np-eq">
+        <span></span><span></span><span></span><span></span>
       </div>
-
-      <div class="neon-divider"></div>
-      
-      <div class="info-item" style="margin-top: 15px;">➤ My bro (Мои бро):</div>
-      <div class="bro-list">
-        <span>@DURMAN_ARCH</span>
-        <span>@prosto_loki</span>
-        <span>@forkbroy</span>
-        <span>@ChaV_ok</span>
+      <div class="np-info">
+        <div class="np-title" id="npTitle">Название</div>
+        <div class="np-artist" id="npArtist">Исполнитель</div>
       </div>
-
-      <div class="neon-divider"></div>
-
-      <div class="quote">
-        "EVEN IF YOU ARE ALONE AGAINST EVERYONE, IT DOESN'T MEAN YOU ARE NOT RIGHT."
-      </div>
-      
-      <div class="neon-divider"></div>
-      
+      <button class="np-stop" id="npStop">Остановить</button>
     </div>
 
-    <!-- НОВОГОДНЯЯ НАДПИСЬ -->
-    <div class="newyear">С наступающим новым годом!</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="drawer" id="drawer">
+      <nav class="drawer-nav">
+        <a data-page="home" class="active">Главная</a>
+        <a data-page="about">Обо мне</a>
+        <a data-page="works">Работы</a>
+        <a data-page="skills">Навыки</a>
+        <a data-page="music">Любимая музыка</a>
+        <a data-page="contact">Контакты</a>
+      </nav>
+      <div class="drawer-footer">© SMIRNOV 2026</div>
+    </aside>
+
+    <!-- ГЛАВНАЯ -->
+    <section class="page hero active" id="page-home">
+      <div class="brand">
+        <h1 class="title">SMIRNOV</h1>
+        <div class="subtitle">Code · OSINT · Dark Aesthetic</div>
+      </div>
+
+      <div class="greeting">
+        <span>Приветствую!</span>
+        <span>Я Смирнов.</span>
+        <span>Добро пожаловать на мой сайт.</span>
+        <span>Располагайся.</span>
+      </div>
+
+      <div class="side-note">© 2026</div>
+    </section>
+
+    <!-- ОБО МНЕ -->
+    <section class="page content" id="page-about">
+      <div class="section-badge">✦ Обо мне</div>
+      <h2 class="section-title">Кто я</h2>
+
+      <div class="type-wrap">
+        <div class="type-text" id="typeText"></div>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="fact-label">Имя</div>
+          <div class="fact-value">Смирнов</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Возраст</div>
+          <div class="fact-value">17 лет</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Чем занимаюсь</div>
+          <div class="fact-value">Программирование</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Интересы</div>
+          <div class="fact-value">Code · OSINT · Games</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Локация</div>
+          <div class="fact-value">Unknown</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Цель</div>
+          <div class="fact-value">Достичь совершенства</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАБОТЫ — ТЕХОБСЛУЖИВАНИЕ -->
+    <section class="page" id="page-works">
+      <div class="maintenance">
+        <div class="maintenance-icon">⚙</div>
+        <h2 class="maintenance-title">Страница на тех обслуживании!</h2>
+        <div class="maintenance-line"></div>
+        <p class="maintenance-text">Приносим вам свои извинения!</p>
+        <div class="maintenance-line"></div>
+        <div class="maintenance-sub">✦ SMIRNOV · Works ✦</div>
+      </div>
+    </section>
+
+    <!-- НАВЫКИ -->
+    <section class="page content" id="page-skills">
+      <div class="section-badge">✦ Навыки</div>
+      <h2 class="section-title">Что умею</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card" data-level="80">
+          <div class="skill-head">
+            <span class="skill-name">HTML</span>
+            <span class="skill-level">80%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill"></div></div>
+        </div>
+
+        <div class="skill-card" data-level="75">
+          <div class="skill-head">
+            <span class="skill-name">CSS</span>
+            <span class="skill-level">75%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill"></div></div>
+        </div>
+
+        <div class="skill-card" data-level="60">
+          <div class="skill-head">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-level">60%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill"></div></div>
+        </div>
+
+        <div class="skill-card" data-level="45">
+          <div class="skill-head">
+            <span class="skill-name">Python</span>
+            <span class="skill-level">45%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill"></div></div>
+        </div>
+
+        <div class="skill-card" data-level="50">
+          <div class="skill-head">
+            <span class="skill-name">UI/UX</span>
+            <span class="skill-level">50%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill"></div></div>
+        </div>
+
+        <div class="skill-card" data-level="40">
+          <div class="skill-head">
+            <span class="skill-name">OSINT</span>
+            <span class="skill-level">40%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЛЮБИМАЯ МУЗЫКА -->
+    <section class="page content" id="page-music">
+      <div class="section-badge">✦ Любимая музыка</div>
+      <h2 class="section-title">Плейлист</h2>
+
+      <div class="music-grid">
+        <div class="track" data-src="2_5215190474691721072.mp3">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 1</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5222280452085166379.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 2</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5228825127545780446.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 3</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5228825127545780470.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 4</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5228825127545780471.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 5</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5319137204470063220.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 6</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5391315611643062991.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 7</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+
+        <div class="track" data-src="2_5451746789340246053.m4a">
+          <div class="track-main">
+            <button class="track-play" aria-label="Play">▶</button>
+            <div class="track-info">
+              <div class="track-title">Трек 8</div>
+              <div class="track-artist">Исполнитель</div>
+            </div>
+          </div>
+          <div class="track-progress">
+            <div class="track-time">
+              <span class="track-current">0:00</span> / <span class="track-total">0:00</span>
+            </div>
+            <div class="track-bar"><div class="track-fill"></div></div>
+          </div>
+          <audio preload="metadata"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="page content" id="page-contact">
+      <div class="section-badge">✦ Контакты</div>
+      <h2 class="section-title">Связаться</h2>
+      <p class="section-text">Telegram: @username · GitHub: github.com/username · Почта: you@mail.ru</p>
+    </section>
 
   </div>
 
-  <footer>
-    © Смирнов — 2026
-  </footer>
+<script>
+  /* === ЗАГРУЗКА (30 секунд) === */
+  const loader = document.getElementById('loader');
+  const loaderFill = document.getElementById('loaderFill');
+  const loaderPercent = document.getElementById('loaderPercent');
+  const loaderPhrase = document.getElementById('loaderPhrase');
+  const enterBtn = document.getElementById('enterBtn');
+  const mainContent = document.getElementById('mainContent');
+  const skipBtn = document.getElementById('skipBtn');
+  const skipNote = document.getElementById('skipNote');
 
-  <!-- КНОПКА МУЗЫКИ -->
-  <button class="music-btn" id="musicBtn" title="Музыка">🔊</button>
+  let progress = 0;
+  const DURATION = 30000;
+  const STEP_INTERVAL = 150;
+  const steps = DURATION / STEP_INTERVAL;
+  const increment = 100 / steps;
+  let loadTimer = null;
 
-  <script>
-    const music = new Audio('2_5228825127545780486.mp3');
-    music.loop = true;
-    
-    const START_TIME = 301;
-    let musicStarted = false;
+  function getPhrase(p) {
+    if (p < 10) return 'Загрузка';
+    if (p < 30) return 'Подготавливаем сайт к работе';
+    if (p < 50) return 'Заполняем информацию';
+    if (p < 70) return 'Исправляем ошибки';
+    if (p < 90) return 'Почти готово';
+    if (p < 100) return 'Сайт готов! Сейчас дадим вам войти';
+    return 'Добро пожаловать';
+  }
 
-    const musicBtn = document.getElementById('musicBtn');
+  function updatePhrase(text) {
+    if (loaderPhrase.textContent !== text) {
+      loaderPhrase.style.opacity = '0';
+      loaderPhrase.style.transform = 'translateY(8px)';
+      setTimeout(() => {
+        loaderPhrase.textContent = text;
+        loaderPhrase.style.opacity = '1';
+        loaderPhrase.style.transform = 'translateY(0)';
+      }, 150);
+    }
+  }
 
-    music.addEventListener('loadedmetadata', () => {
-      music.currentTime = START_TIME;
+  function finishLoading() {
+    progress = 100;
+    if (loadTimer) {
+      clearInterval(loadTimer);
+      loadTimer = null;
+    }
+    loaderFill.style.width = '100%';
+    loaderPercent.textContent = '100%';
+    updatePhrase('Добро пожаловать');
+    enterBtn.classList.add('show');
+    skipBtn.classList.remove('show');
+    skipNote.classList.remove('show');
+    skipBtn.style.pointerEvents = 'none';
+  }
+
+  loadTimer = setInterval(() => {
+    progress += increment + (Math.random() * 0.2 - 0.1);
+    if (progress >= 100) {
+      finishLoading();
+    } else {
+      loaderFill.style.width = progress + '%';
+      loaderPercent.textContent = Math.floor(progress) + '%';
+      updatePhrase(getPhrase(progress));
+    }
+  }, STEP_INTERVAL);
+
+  skipBtn.classList.add('show');
+  skipNote.classList.add('show');
+
+  skipBtn.addEventListener('click', () => {
+    finishLoading();
+  });
+
+  /* === ВХОД === */
+  enterBtn.addEventListener('click', () => {
+    loader.classList.add('hidden');
+    setTimeout(() => {
+      mainContent.classList.add('revealed');
+    }, 1400);
+  });
+
+  /* === ЧАСТИЦЫ === */
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['#a855f7', '#22d3ee', '#f472b6', '#ffffff'];
+
+  for (let i = 0; i < 50; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 2 + 0.5,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]
     });
+  }
 
-    music.addEventListener('play', () => {
-      if (music.currentTime < START_TIME) {
-        music.currentTime = START_TIME;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.6;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* === ШТОРКА === */
+  const menuBtn = document.getElementById('menuBtn');
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  const navLinks = document.querySelectorAll('.drawer-nav a');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    overlay.classList.add('show');
+    menuBtn.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('show');
+    menuBtn.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  menuBtn.addEventListener('click', () => {
+    if (drawer.classList.contains('open')) closeDrawer();
+    else openDrawer();
+  });
+
+  overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  /* === ПЕЧАТАЛКА === */
+  const aboutText =
+    'Нууу привет! Вообщем зовут меня Смирнов, мне 17 лет, и я изучаю языки программирования. ' +
+    'Пишу на HTML, CSS и JavaScript, потихоньку разбираюсь в UI/UX, дизайне и анимациях. ' +
+    'Люблю ночь, тишину и тёмную эстетику — в это время голова работает лучше всего.\n\n' +
+    'Не люблю лишний шум, спам и пустые разговоры. Ценю людей, которые говорят по делу, и сам стараюсь таким быть. ' +
+    'Мне интересно, как всё устроено: от простого сайта до OSINT и интересных технологий. ' +
+    'Если что-то зацепило — буду копать, пока не пойму до конца.\n\n' +
+    'Сейчас учусь, делаю свои проекты и понемногу собираю портфолио. ' +
+    'Цель простая — разобраться в своём деле и достичь совершенства. ' +
+    'Если хочешь пообщаться или предложить что-то интересное — пиши, я открыт.';
+
+  const typeTextEl = document.getElementById('typeText');
+  let typeTimer = null;
+  let factsObserver = null;
+  let skillsObserver = null;
+  let musicObserver = null;
+
+  function startTyping() {
+    if (typeTimer) clearInterval(typeTimer);
+    typeTextEl.textContent = '';
+    let i = 0;
+
+    typeTimer = setInterval(() => {
+      if (i >= aboutText.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        initFactsObserver();
+        return;
       }
-      musicBtn.textContent = '🔊';
+      typeTextEl.textContent += aboutText[i];
+      i++;
+    }, 25);
+  }
+
+  function initFactsObserver() {
+    if (factsObserver) factsObserver.disconnect();
+
+    const facts = document.querySelectorAll('#page-about .fact');
+
+    factsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          factsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    facts.forEach(fact => factsObserver.observe(fact));
+  }
+
+  /* === НАВЫКИ === */
+  function initSkills() {
+    const cards = document.querySelectorAll('#page-skills .skill-card');
+
+    cards.forEach(card => {
+      card.classList.remove('visible');
+      const fill = card.querySelector('.skill-fill');
+      if (fill) fill.style.width = '0%';
     });
 
-    music.addEventListener('pause', () => {
-      musicBtn.textContent = '🔇';
-    });
+    if (skillsObserver) skillsObserver.disconnect();
 
-    function startMusic() {
-      if (!musicStarted) {
-        music.play().then(() => {
-          musicStarted = true;
-          document.removeEventListener('click', startMusic);
-          document.removeEventListener('touchstart', startMusic);
-          document.removeEventListener('scroll', startMusic);
-        }).catch(e => {
-          console.log("Ожидание клика:", e);
+    skillsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          card.classList.add('visible');
+          const fill = card.querySelector('.skill-fill');
+          const level = card.dataset.level || '0';
+          setTimeout(() => {
+            if (fill) fill.style.width = level + '%';
+          }, 120);
+          skillsObserver.unobserve(card);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => skillsObserver.observe(card));
+  }
+
+  /* === МУЗЫКА: появление карточек === */
+  function initMusicObserver() {
+    const tracks = document.querySelectorAll('#page-music .track');
+    tracks.forEach(track => track.classList.remove('visible'));
+
+    if (musicObserver) musicObserver.disconnect();
+
+    musicObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          musicObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    tracks.forEach(track => musicObserver.observe(track));
+  }
+
+  /* === РЕАЛЬНЫЙ ПЛЕЕР + ВЕРХНЯЯ ПЛАШКА === */
+  const nowPlaying = document.getElementById('nowPlaying');
+  const npTitle = document.getElementById('npTitle');
+  const npArtist = document.getElementById('npArtist');
+  const npStop = document.getElementById('npStop');
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ':' + (r < 10 ? '0' + r : r);
+  }
+
+  const players = [];
+  let currentAudio = null;
+
+  function showNowPlaying(title, artist) {
+    npTitle.textContent = title || 'Без названия';
+    npArtist.textContent = artist || '';
+    nowPlaying.classList.add('show');
+    nowPlaying.classList.remove('paused');
+  }
+
+  function hideNowPlaying() {
+    nowPlaying.classList.remove('show');
+  }
+
+  function initPlayers() {
+    const tracks = document.querySelectorAll('#page-music .track');
+
+    tracks.forEach(track => {
+      const audio = track.querySelector('audio');
+      const btn = track.querySelector('.track-play');
+      const fill = track.querySelector('.track-fill');
+      const currentEl = track.querySelector('.track-current');
+      const totalEl = track.querySelector('.track-total');
+      const bar = track.querySelector('.track-bar');
+      const src = track.dataset.src;
+      const titleEl = track.querySelector('.track-title');
+      const artistEl = track.querySelector('.track-artist');
+
+      if (!audio || !src) return;
+      if (audio.dataset.init === '1') return;
+      audio.dataset.init = '1';
+
+      audio.src = src;
+      audio.preload = 'metadata';
+
+      const entry = { track, audio, btn, fill, currentEl, totalEl, bar };
+      players.push(entry);
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (totalEl) totalEl.textContent = formatTime(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (currentEl) currentEl.textContent = formatTime(audio.currentTime);
+        if (fill && audio.duration) {
+          fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        btn.textContent = '▶';
+        btn.classList.remove('playing');
+        if (fill) fill.style.width = '0%';
+        if (currentEl) currentEl.textContent = '0:00';
+        if (currentAudio === audio) {
+          currentAudio = null;
+          hideNowPlaying();
+        }
+      });
+
+      btn.addEventListener('click', () => {
+        if (audio.paused) {
+          if (currentAudio && currentAudio !== audio) {
+            currentAudio.pause();
+            const other = players.find(p => p.audio === currentAudio);
+            if (other) {
+              other.btn.textContent = '▶';
+              other.btn.classList.remove('playing');
+            }
+          }
+          audio.play();
+          btn.textContent = '❚❚';
+          btn.classList.add('playing');
+          currentAudio = audio;
+
+          const t = titleEl ? titleEl.textContent.trim() : 'Трек';
+          const a = artistEl ? artistEl.textContent.trim() : '';
+          showNowPlaying(t, a);
+        } else {
+          audio.pause();
+          btn.textContent = '▶';
+          btn.classList.remove('playing');
+          if (currentAudio === audio) {
+            currentAudio = null;
+            hideNowPlaying();
+          }
+        }
+      });
+
+      if (bar) {
+        bar.addEventListener('click', (e) => {
+          const rect = bar.getBoundingClientRect();
+          const ratio = (e.clientX - rect.left) / rect.width;
+          if (audio.duration) {
+            audio.currentTime = ratio * audio.duration;
+          }
         });
+      }
+    });
+  }
+
+  npStop.addEventListener('click', () => {
+    if (currentAudio) {
+      currentAudio.pause();
+      const entry = players.find(p => p.audio === currentAudio);
+      if (entry) {
+        entry.btn.textContent = '▶';
+        entry.btn.classList.remove('playing');
+      }
+      currentAudio = null;
+    }
+    hideNowPlaying();
+  });
+
+  /* === ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ === */
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + name);
+    if (target) target.classList.add('active');
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.dataset.page === name);
+    });
+
+    if (location.hash !== '#' + name) {
+      history.replaceState(null, '', '#' + name);
+    }
+
+    if (name === 'about') {
+      document.querySelectorAll('#page-about .fact').forEach(f => f.classList.remove('visible'));
+      if (factsObserver) factsObserver.disconnect();
+      setTimeout(startTyping, 50);
+    } else {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+      if (factsObserver) factsObserver.disconnect();
+    }
+
+    if (name === 'skills') {
+      setTimeout(initSkills, 50);
+    } else {
+      if (skillsObserver) {
+        skillsObserver.disconnect();
+        skillsObserver = null;
       }
     }
 
-    document.addEventListener('click', startMusic);
-    document.addEventListener('touchstart', startMusic);
-    document.addEventListener('scroll', startMusic);
-
-    musicBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (music.paused) {
-        music.play();
-      } else {
-        music.pause();
+    if (name === 'music') {
+      setTimeout(() => {
+        initMusicObserver();
+        initPlayers();
+      }, 50);
+    } else {
+      if (musicObserver) {
+        musicObserver.disconnect();
+        musicObserver = null;
       }
+      // МУЗЫКА НЕ ОСТАНАВЛИВАЕТСЯ при уходе со страницы
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage(link.dataset.page);
+      closeDrawer();
     });
-  </script>
+  });
+
+  const initial = location.hash.replace('#', '') || 'home';
+  showPage(initial);
+
+  window.addEventListener('hashchange', () => {
+    const name = location.hash.replace('#', '') || 'home';
+    showPage(name);
+  });
+</script>
 
 </body>
 </html>
